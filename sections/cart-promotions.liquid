@@ -1,0 +1,462 @@
+{% comment %}
+  Sepet Promosyonları Section
+  Sepet bazlı özel promosyonları gösterir
+{% endcomment %}
+
+<div class="cart-promotions-section">
+  <div class="section-header">
+    <h2 class="section-title">{{ section.settings.section_title }}</h2>
+    {% if section.settings.section_description != blank %}
+      <p class="section-description">{{ section.settings.section_description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="cart-promotions-wrapper">
+    {% for block in section.blocks %}
+      {% if block.type == 'cart_promotion' %}
+        <div class="cart-promotion-card" style="background: {{ block.settings.card_bg_color }};">
+          <div class="promotion-icon">
+            {% if block.settings.icon_type == 'gift' %}
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+            {% elsif block.settings.icon_type == 'truck' %}
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            {% elsif block.settings.icon_type == 'percent' %}
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+                <circle cx="6.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            {% else %}
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+            {% endif %}
+          </div>
+
+          <div class="promotion-details">
+            <h3 class="promotion-title">{{ block.settings.promotion_title }}</h3>
+
+            <div class="promotion-condition">
+              <span class="condition-label">Koşul:</span>
+              <span class="condition-value">{{ block.settings.condition_text }}</span>
+            </div>
+
+            <div class="promotion-benefit">
+              <span class="benefit-label">Kazanç:</span>
+              <span class="benefit-value">{{ block.settings.benefit_text }}</span>
+            </div>
+
+            {% if block.settings.additional_info != blank %}
+              <p class="additional-info">{{ block.settings.additional_info }}</p>
+            {% endif %}
+
+            {% if block.settings.terms_link != blank %}
+              <a href="{{ block.settings.terms_link }}" class="terms-link">
+                Detaylı bilgi →
+              </a>
+            {% endif %}
+          </div>
+
+          {% if block.settings.show_progress_bar %}
+            <div class="progress-container">
+              <div class="progress-label">
+                <span>Hediye kazanmak için:</span>
+                <span class="progress-amount">{{ block.settings.target_amount }}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%;" data-target="{{ block.settings.target_amount }}"></div>
+              </div>
+              <p class="progress-text">Sepetinize <span class="remaining-amount"></span> daha ekleyin!</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if section.settings.show_all_promotions %}
+    <div class="all-cart-promotions">
+      <h3>Tüm Sepet Avantajları</h3>
+      <ul class="promotions-list">
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          <span>{{ section.settings.benefit_1 | default: '500 TL üzeri alışverişlerde ücretsiz kargo' }}</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          <span>{{ section.settings.benefit_2 | default: '1000 TL üzeri alışverişlerde %10 ekstra indirim' }}</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          <span>{{ section.settings.benefit_3 | default: '2000 TL üzeri alışverişlerde hediye ürün' }}</span>
+        </li>
+      </ul>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .cart-promotions-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .section-description {
+    font-size: 1.1em;
+    color: #666;
+  }
+
+  .cart-promotions-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .cart-promotion-card {
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .promotion-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    color: #333;
+  }
+
+  .promotion-details {
+    flex: 1;
+  }
+
+  .promotion-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+  }
+
+  .promotion-condition,
+  .promotion-benefit {
+    margin: 10px 0;
+    padding: 12px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 6px;
+  }
+
+  .condition-label,
+  .benefit-label {
+    font-weight: bold;
+    color: #555;
+    margin-right: 8px;
+  }
+
+  .condition-value {
+    color: #e91e63;
+    font-weight: 600;
+  }
+
+  .benefit-value {
+    color: #4caf50;
+    font-weight: 600;
+    font-size: 1.1em;
+  }
+
+  .additional-info {
+    margin-top: 12px;
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .terms-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  .terms-link:hover {
+    color: #e91e63;
+  }
+
+  .progress-container {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 8px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+
+  .progress-amount {
+    color: #e91e63;
+  }
+
+  .progress-bar {
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+    transition: width 0.5s ease;
+  }
+
+  .progress-text {
+    font-size: 0.85em;
+    color: #666;
+    text-align: center;
+  }
+
+  .remaining-amount {
+    font-weight: bold;
+    color: #e91e63;
+  }
+
+  .all-cart-promotions {
+    background: #f5f5f5;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 30px;
+  }
+
+  .all-cart-promotions h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .promotions-list {
+    list-style: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .promotions-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 8px;
+  }
+
+  .promotions-list svg {
+    color: #4caf50;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .cart-promotions-wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Sepet tutarına göre progress bar güncelleme
+  document.addEventListener('DOMContentLoaded', function() {
+    // Bu kısım Shopify'ın cart objesi ile entegre edilebilir
+    // Örnek kullanım için statik değerler
+    const cartTotal = {{ cart.total_price | divided_by: 100 }};
+
+    document.querySelectorAll('.progress-fill').forEach(function(bar) {
+      const target = parseInt(bar.dataset.target);
+      const percentage = Math.min((cartTotal / target) * 100, 100);
+      bar.style.width = percentage + '%';
+
+      const remaining = Math.max(target - cartTotal, 0);
+      const remainingEl = bar.closest('.cart-promotion-card').querySelector('.remaining-amount');
+      if (remainingEl) {
+        remainingEl.textContent = remaining.toFixed(2) + ' TL';
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Sepet Promosyonları",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Bölüm Başlığı",
+      "default": "Sepet Avantajları"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Bölüm Açıklaması",
+      "default": "Sepetinize göre kazanabileceğiniz özel avantajlar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all_promotions",
+      "label": "Tüm Promosyonları Göster",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "benefit_1",
+      "label": "Avantaj 1",
+      "default": "500 TL üzeri alışverişlerde ücretsiz kargo"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2",
+      "label": "Avantaj 2",
+      "default": "1000 TL üzeri alışverişlerde %10 ekstra indirim"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3",
+      "label": "Avantaj 3",
+      "default": "2000 TL üzeri alışverişlerde hediye ürün"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cart_promotion",
+      "name": "Sepet Promosyonu",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "İkon Tipi",
+          "options": [
+            {
+              "value": "cart",
+              "label": "Sepet"
+            },
+            {
+              "value": "gift",
+              "label": "Hediye"
+            },
+            {
+              "value": "truck",
+              "label": "Kargo"
+            },
+            {
+              "value": "percent",
+              "label": "İndirim"
+            }
+          ],
+          "default": "gift"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color",
+          "label": "Kart Arka Plan Rengi",
+          "default": "#fff3e0"
+        },
+        {
+          "type": "text",
+          "id": "promotion_title",
+          "label": "Promosyon Başlığı",
+          "default": "Ücretsiz Kargo"
+        },
+        {
+          "type": "text",
+          "id": "condition_text",
+          "label": "Koşul Metni",
+          "default": "500 TL üzeri alışverişlerde"
+        },
+        {
+          "type": "text",
+          "id": "benefit_text",
+          "label": "Kazanç Metni",
+          "default": "Ücretsiz Kargo"
+        },
+        {
+          "type": "textarea",
+          "id": "additional_info",
+          "label": "Ek Bilgi"
+        },
+        {
+          "type": "url",
+          "id": "terms_link",
+          "label": "Detay Linki"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_progress_bar",
+          "label": "İlerleme Çubuğunu Göster",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "target_amount",
+          "label": "Hedef Tutar",
+          "default": "500",
+          "info": "Progress bar için hedef tutar (sadece sayı)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sepet Promosyonları",
+      "blocks": [
+        {
+          "type": "cart_promotion"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

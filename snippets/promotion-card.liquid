@@ -1,0 +1,130 @@
+{% comment %}
+  Tek bir kampanya kartını render eden snippet
+  Kullanım: {% render 'promotion-card', promotion: promotion_object %}
+{% endcomment %}
+
+{% assign promo_title = promotion.title | default: 'Kampanya' %}
+{% assign promo_description = promotion.description | default: '' %}
+{% assign promo_discount = promotion.discount | default: '0%' %}
+{% assign promo_code = promotion.code | default: '' %}
+{% assign promo_image = promotion.image | default: '' %}
+{% assign promo_url = promotion.url | default: '#' %}
+{% assign promo_badge = promotion.badge | default: 'YENİ' %}
+
+<div class="promo-card-snippet">
+  {% if promo_image != blank %}
+    <div class="promo-card-image">
+      <img src="{{ promo_image | img_url: '300x300' }}" alt="{{ promo_title }}">
+    </div>
+  {% endif %}
+
+  <div class="promo-card-badge">{{ promo_badge }}</div>
+
+  <div class="promo-card-content">
+    <h4 class="promo-card-title">{{ promo_title }}</h4>
+
+    <div class="promo-card-discount">{{ promo_discount }}</div>
+
+    {% if promo_description != blank %}
+      <p class="promo-card-description">{{ promo_description }}</p>
+    {% endif %}
+
+    {% if promo_code != blank %}
+      <div class="promo-card-code">
+        <span>Kod: </span>
+        <code>{{ promo_code }}</code>
+      </div>
+    {% endif %}
+
+    <a href="{{ promo_url }}" class="promo-card-link">Detayları Gör</a>
+  </div>
+</div>
+
+<style>
+  .promo-card-snippet {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .promo-card-snippet:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+
+  .promo-card-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+  }
+
+  .promo-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .promo-card-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e91e63;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    font-weight: bold;
+  }
+
+  .promo-card-content {
+    padding: 20px;
+  }
+
+  .promo-card-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .promo-card-discount {
+    font-size: 2em;
+    font-weight: bold;
+    color: #e91e63;
+    margin-bottom: 10px;
+  }
+
+  .promo-card-description {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 12px;
+  }
+
+  .promo-card-code {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+  }
+
+  .promo-card-code code {
+    font-weight: bold;
+    color: #333;
+  }
+
+  .promo-card-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #000;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+
+  .promo-card-link:hover {
+    background: #333;
+  }
+</style>

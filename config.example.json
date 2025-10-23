@@ -1,0 +1,94 @@
+{
+  "theme": {
+    "name": "Kampanya Takip Modülü",
+    "version": "1.0.0",
+    "author": "Your Name",
+    "shopify_version": "2.0"
+  },
+  "promotions": {
+    "enable_analytics": true,
+    "enable_favorites": true,
+    "enable_social_share": true,
+    "default_layout": "grid",
+    "items_per_page": 12,
+    "enable_filters": true,
+    "enable_search": false,
+    "cache_duration": 3600
+  },
+  "colors": {
+    "primary": "#e91e63",
+    "secondary": "#000000",
+    "success": "#4caf50",
+    "warning": "#ff9800",
+    "info": "#2196f3",
+    "light": "#f5f5f5",
+    "dark": "#333333"
+  },
+  "features": {
+    "hero_section": true,
+    "promotion_list": true,
+    "collection_discounts": true,
+    "cart_promotions": true,
+    "countdown_timer": false,
+    "newsletter_signup": false
+  },
+  "analytics": {
+    "google_analytics": {
+      "enabled": true,
+      "tracking_id": "UA-XXXXXXXXX-X"
+    },
+    "facebook_pixel": {
+      "enabled": true,
+      "pixel_id": "XXXXXXXXXXXXXXXX"
+    }
+  },
+  "cart_thresholds": [
+    {
+      "amount": 500,
+      "benefit": "Ücretsiz Kargo",
+      "icon": "truck"
+    },
+    {
+      "amount": 1000,
+      "benefit": "%10 Ekstra İndirim",
+      "icon": "percent"
+    },
+    {
+      "amount": 2000,
+      "benefit": "Hediye Ürün",
+      "icon": "gift"
+    }
+  ],
+  "social_platforms": {
+    "facebook": true,
+    "twitter": true,
+    "whatsapp": true,
+    "email": true,
+    "pinterest": false,
+    "linkedin": false
+  },
+  "responsive_breakpoints": {
+    "mobile": 480,
+    "tablet": 768,
+    "desktop": 1024,
+    "wide": 1440
+  },
+  "performance": {
+    "lazy_loading": true,
+    "minify_assets": true,
+    "cache_static_assets": true,
+    "preload_critical_assets": true
+  },
+  "accessibility": {
+    "keyboard_navigation": true,
+    "screen_reader_support": true,
+    "high_contrast_mode": false,
+    "reduced_motion": true
+  },
+  "seo": {
+    "enable_structured_data": true,
+    "meta_descriptions": true,
+    "og_tags": true,
+    "twitter_cards": true
+  }
+}

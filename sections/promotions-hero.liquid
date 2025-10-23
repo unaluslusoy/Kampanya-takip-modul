@@ -1,0 +1,148 @@
+{% comment %}
+  Kampanyalar Hero Section
+  Ana kampanya banner'ı
+{% endcomment %}
+
+<div class="promotions-hero">
+  {% if section.settings.show_hero %}
+    <div class="hero-banner" style="background-color: {{ section.settings.bg_color }};">
+      <div class="hero-content">
+        {% if section.settings.hero_image %}
+          <img src="{{ section.settings.hero_image | img_url: 'master' }}" alt="{{ section.settings.hero_title }}" class="hero-image">
+        {% endif %}
+
+        <div class="hero-text">
+          {% if section.settings.hero_title != blank %}
+            <h2 class="hero-title">{{ section.settings.hero_title }}</h2>
+          {% endif %}
+
+          {% if section.settings.hero_description != blank %}
+            <p class="hero-description">{{ section.settings.hero_description }}</p>
+          {% endif %}
+
+          {% if section.settings.hero_button_text != blank and section.settings.hero_button_link != blank %}
+            <a href="{{ section.settings.hero_button_link }}" class="hero-button">
+              {{ section.settings.hero_button_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .promotions-hero {
+    margin-bottom: 40px;
+  }
+
+  .hero-banner {
+    padding: 60px 20px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+  }
+
+  .hero-description {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .hero-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+
+  .hero-button:hover {
+    background-color: #333;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 1.8em;
+    }
+
+    .hero-description {
+      font-size: 1em;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Kampanya Hero",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Hero Bölümünü Göster",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Görseli"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Başlık",
+      "default": "Özel İndirimler ve Kampanyalar"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Açıklama",
+      "default": "Sezonun en iyi fırsatlarını kaçırmayın!"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Arka Plan Rengi",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Buton Metni",
+      "default": "Alışverişe Başla"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Buton Linki"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kampanya Hero"
+    }
+  ]
+}
+{% endschema %}

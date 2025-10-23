@@ -1,0 +1,385 @@
+{% comment %}
+  Kampanyalar Listesi Section
+  Aktif kampanyaları listeler
+{% endcomment %}
+
+<div class="promotions-list-section">
+  <div class="section-header">
+    <h2 class="section-title">{{ section.settings.section_title }}</h2>
+    {% if section.settings.section_description != blank %}
+      <p class="section-description">{{ section.settings.section_description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="promotions-grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'promotion' %}
+        <div class="promotion-card" style="border-color: {{ block.settings.card_color }};">
+          <div class="promotion-badge" style="background-color: {{ block.settings.badge_color }};">
+            {{ block.settings.badge_text }}
+          </div>
+
+          {% if block.settings.promotion_image %}
+            <div class="promotion-image">
+              <img src="{{ block.settings.promotion_image | img_url: '400x400', crop: 'center' }}"
+                   alt="{{ block.settings.promotion_title }}">
+            </div>
+          {% endif %}
+
+          <div class="promotion-content">
+            <h3 class="promotion-title">{{ block.settings.promotion_title }}</h3>
+
+            <div class="promotion-discount">
+              <span class="discount-amount">{{ block.settings.discount_amount }}</span>
+              <span class="discount-type">{{ block.settings.discount_type }}</span>
+            </div>
+
+            {% if block.settings.promotion_description != blank %}
+              <p class="promotion-description">{{ block.settings.promotion_description }}</p>
+            {% endif %}
+
+            {% if block.settings.promo_code != blank %}
+              <div class="promo-code-box">
+                <span class="code-label">Kod:</span>
+                <code class="promo-code">{{ block.settings.promo_code }}</code>
+                <button class="copy-code-btn" onclick="copyPromoCode('{{ block.settings.promo_code }}')">
+                  Kopyala
+                </button>
+              </div>
+            {% endif %}
+
+            <div class="promotion-details">
+              {% if block.settings.valid_until != blank %}
+                <p class="valid-until">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM7 4v4.5l3.5 2 .5-.866-3-1.732V4H7z"/>
+                  </svg>
+                  {{ block.settings.valid_until }} tarihine kadar geçerli
+                </p>
+              {% endif %}
+
+              {% if block.settings.min_purchase != blank %}
+                <p class="min-purchase">
+                  Minimum: {{ block.settings.min_purchase }}
+                </p>
+              {% endif %}
+            </div>
+
+            {% if block.settings.cta_link != blank %}
+              <a href="{{ block.settings.cta_link }}" class="promotion-cta">
+                {{ block.settings.cta_text | default: 'Hemen Al' }}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .promotions-list-section {
+    padding: 40px 0;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .section-description {
+    font-size: 1.1em;
+    color: #666;
+  }
+
+  .promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .promotion-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .promotion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  }
+
+  .promotion-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.85em;
+    z-index: 10;
+  }
+
+  .promotion-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f5f5f5;
+  }
+
+  .promotion-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .promotion-content {
+    padding: 25px;
+  }
+
+  .promotion-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+  }
+
+  .promotion-discount {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+
+  .discount-amount {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #e91e63;
+  }
+
+  .discount-type {
+    font-size: 1.2em;
+    color: #e91e63;
+  }
+
+  .promotion-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .promo-code-box {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .code-label {
+    font-weight: bold;
+    color: #666;
+  }
+
+  .promo-code {
+    flex: 1;
+    background: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #e91e63;
+  }
+
+  .copy-code-btn {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+
+  .copy-code-btn:hover {
+    background: #333;
+  }
+
+  .promotion-details {
+    margin: 15px 0;
+    padding: 15px 0;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.9em;
+    color: #666;
+  }
+
+  .promotion-details p {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .promotion-cta {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #000;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 15px;
+  }
+
+  .promotion-cta:hover {
+    background: #333;
+  }
+
+  @media (max-width: 768px) {
+    .promotions-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function copyPromoCode(code) {
+    navigator.clipboard.writeText(code).then(function() {
+      alert('Promosyon kodu kopyalandı: ' + code);
+    }, function() {
+      alert('Kopyalama başarısız oldu. Lütfen manuel olarak kopyalayın: ' + code);
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Kampanyalar Listesi",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Bölüm Başlığı",
+      "default": "Aktif Kampanyalar"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Bölüm Açıklaması",
+      "default": "Tüm aktif kampanyalarımızı burada bulabilirsiniz"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promotion",
+      "name": "Kampanya",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "promotion_image",
+          "label": "Kampanya Görseli"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Rozet Yazısı",
+          "default": "YENİ"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Rozet Rengi",
+          "default": "#e91e63"
+        },
+        {
+          "type": "color",
+          "id": "card_color",
+          "label": "Kart Kenar Rengi",
+          "default": "#e0e0e0"
+        },
+        {
+          "type": "text",
+          "id": "promotion_title",
+          "label": "Kampanya Başlığı",
+          "default": "Yaz Sonu İndirimi"
+        },
+        {
+          "type": "text",
+          "id": "discount_amount",
+          "label": "İndirim Miktarı",
+          "default": "%50"
+        },
+        {
+          "type": "text",
+          "id": "discount_type",
+          "label": "İndirim Tipi",
+          "default": "İNDİRİM"
+        },
+        {
+          "type": "textarea",
+          "id": "promotion_description",
+          "label": "Kampanya Açıklaması",
+          "default": "Seçili ürünlerde geçerli"
+        },
+        {
+          "type": "text",
+          "id": "promo_code",
+          "label": "Promosyon Kodu"
+        },
+        {
+          "type": "text",
+          "id": "valid_until",
+          "label": "Geçerlilik Tarihi",
+          "info": "Örnek: 31 Aralık 2024"
+        },
+        {
+          "type": "text",
+          "id": "min_purchase",
+          "label": "Minimum Alışveriş",
+          "info": "Örnek: 500 TL"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Buton Linki"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "Buton Metni",
+          "default": "Hemen Al"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kampanyalar Listesi",
+      "blocks": [
+        {
+          "type": "promotion"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

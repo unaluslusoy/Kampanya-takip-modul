@@ -1,0 +1,349 @@
+{% comment %}
+  Koleksiyon İndirimleri Section
+  İndirimli koleksiyonları gösterir
+{% endcomment %}
+
+<div class="collection-discounts-section">
+  <div class="section-header">
+    <h2 class="section-title">{{ section.settings.section_title }}</h2>
+    {% if section.settings.section_description != blank %}
+      <p class="section-description">{{ section.settings.section_description }}</p>
+    {% endif %}
+  </div>
+
+  <div class="collections-grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'collection' %}
+        {% assign collection = collections[block.settings.collection] %}
+
+        {% if collection %}
+          <div class="collection-card">
+            <a href="{{ collection.url }}" class="collection-link">
+              {% if collection.image %}
+                <div class="collection-image">
+                  <img src="{{ collection.image | img_url: '500x500', crop: 'center' }}"
+                       alt="{{ collection.title }}">
+
+                  {% if block.settings.discount_badge != blank %}
+                    <div class="discount-badge" style="background-color: {{ block.settings.badge_color }};">
+                      {{ block.settings.discount_badge }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% else %}
+                <div class="collection-image placeholder">
+                  <div class="placeholder-content">
+                    {{ collection.title | slice: 0 }}
+                  </div>
+
+                  {% if block.settings.discount_badge != blank %}
+                    <div class="discount-badge" style="background-color: {{ block.settings.badge_color }};">
+                      {{ block.settings.discount_badge }}
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+
+              <div class="collection-info">
+                <h3 class="collection-title">{{ collection.title }}</h3>
+
+                {% if block.settings.custom_description != blank %}
+                  <p class="collection-description">{{ block.settings.custom_description }}</p>
+                {% elsif collection.description != blank %}
+                  <p class="collection-description">{{ collection.description | strip_html | truncate: 100 }}</p>
+                {% endif %}
+
+                <div class="collection-meta">
+                  <span class="product-count">{{ collection.products_count }} Ürün</span>
+
+                  {% if block.settings.show_price_range %}
+                    {% assign min_price = collection.products.first.price %}
+                    {% assign max_price = collection.products.first.price %}
+
+                    {% for product in collection.products limit: 50 %}
+                      {% if product.price < min_price %}
+                        {% assign min_price = product.price %}
+                      {% endif %}
+                      {% if product.price > max_price %}
+                        {% assign max_price = product.price %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if min_price != max_price %}
+                      <span class="price-range">
+                        {{ min_price | money }} - {{ max_price | money }}
+                      </span>
+                    {% endif %}
+                  {% endif %}
+                </div>
+
+                <span class="shop-collection-btn">Koleksiyonu İncele</span>
+              </div>
+            </a>
+
+            {% if block.settings.show_sample_products %}
+              <div class="sample-products">
+                {% for product in collection.products limit: 3 %}
+                  <div class="sample-product">
+                    <img src="{{ product.featured_image | img_url: '100x100', crop: 'center' }}"
+                         alt="{{ product.title }}">
+
+                    {% if product.compare_at_price > product.price %}
+                      <span class="product-discount">
+                        -{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%
+                      </span>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .collection-discounts-section {
+    padding: 60px 0;
+    background: #f9f9f9;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .section-description {
+    font-size: 1.1em;
+    color: #666;
+  }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .collection-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .collection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .collection-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .collection-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    background: #f5f5f5;
+  }
+
+  .collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .collection-card:hover .collection-image img {
+    transform: scale(1.05);
+  }
+
+  .collection-image.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .placeholder-content {
+    font-size: 4em;
+    font-weight: bold;
+    color: white;
+    opacity: 0.8;
+  }
+
+  .discount-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    font-size: 1em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .collection-info {
+    padding: 20px;
+  }
+
+  .collection-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .collection-description {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+  }
+
+  .collection-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    color: #888;
+  }
+
+  .shop-collection-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #000;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+
+  .collection-link:hover .shop-collection-btn {
+    background: #333;
+  }
+
+  .sample-products {
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    border-top: 1px solid #e0e0e0;
+    background: #fafafa;
+  }
+
+  .sample-product {
+    flex: 1;
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .sample-product img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .product-discount {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #e91e63;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+    .collections-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Koleksiyon İndirimleri",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Bölüm Başlığı",
+      "default": "İndirimli Koleksiyonlar"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Bölüm Açıklaması",
+      "default": "Özel indirimli koleksiyonlarımızı keşfedin"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Koleksiyon",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Koleksiyon Seç"
+        },
+        {
+          "type": "text",
+          "id": "discount_badge",
+          "label": "İndirim Rozeti",
+          "default": "%30 İndirim"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Rozet Rengi",
+          "default": "#ff4444"
+        },
+        {
+          "type": "textarea",
+          "id": "custom_description",
+          "label": "Özel Açıklama",
+          "info": "Boş bırakırsanız koleksiyonun kendi açıklaması kullanılır"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price_range",
+          "label": "Fiyat Aralığını Göster",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sample_products",
+          "label": "Örnek Ürünleri Göster",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Koleksiyon İndirimleri"
+    }
+  ]
+}
+{% endschema %}

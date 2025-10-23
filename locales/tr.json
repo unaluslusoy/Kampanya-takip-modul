@@ -1,0 +1,104 @@
+{
+  "promotions": {
+    "page_title": "Kampanyalar ve İndirimler",
+    "page_description": "Aktif kampanyalarımızı ve özel indirimlerimizi keşfedin!",
+    "hero": {
+      "title": "Özel İndirimler ve Kampanyalar",
+      "description": "Sezonun en iyi fırsatlarını kaçırmayın!",
+      "button_text": "Alışverişe Başla"
+    },
+    "sections": {
+      "active_promotions": "Aktif Kampanyalar",
+      "collection_discounts": "İndirimli Koleksiyonlar",
+      "cart_promotions": "Sepet Avantajları",
+      "all_promotions": "Tüm Kampanyalar"
+    },
+    "card": {
+      "code_label": "Kod:",
+      "copy_button": "Kopyala",
+      "valid_until": "{{date}} tarihine kadar geçerli",
+      "minimum_purchase": "Minimum: {{amount}}",
+      "view_details": "Detayları Gör",
+      "shop_now": "Hemen Al",
+      "add_to_cart": "Sepete Ekle"
+    },
+    "filters": {
+      "all": "Tümü",
+      "new": "Yeni",
+      "hot": "Popüler",
+      "limited": "Sınırlı Süre",
+      "free_shipping": "Ücretsiz Kargo",
+      "percentage": "Yüzde İndirim",
+      "fixed_amount": "Sabit İndirim"
+    },
+    "badges": {
+      "new": "YENİ",
+      "hot": "POPÜLER",
+      "limited": "SINIRLI",
+      "exclusive": "ÖZEL",
+      "ending_soon": "BİTİYOR"
+    },
+    "notifications": {
+      "code_copied": "Promosyon kodu kopyalandı: {{code}}",
+      "copy_failed": "Kopyalama başarısız. Lütfen manuel olarak kopyalayın: {{code}}",
+      "favorite_added": "Favorilere eklendi",
+      "favorite_removed": "Favorilerden çıkarıldı",
+      "promotion_expired": "Bu kampanya sona erdi",
+      "requirements_not_met": "Kampanya koşulları karşılanmadı"
+    },
+    "cart": {
+      "title": "Sepet Avantajları",
+      "free_shipping": "Ücretsiz Kargo",
+      "extra_discount": "Ekstra İndirim",
+      "gift": "Hediye Ürün",
+      "condition": "Koşul:",
+      "benefit": "Kazanç:",
+      "progress_label": "Hediye kazanmak için:",
+      "progress_text": "Sepetinize {{amount}} daha ekleyin!",
+      "goal_reached": "🎉 Tebrikler! Hediye kazandınız!",
+      "terms": "Detaylı bilgi"
+    },
+    "collection": {
+      "product_count": "{{count}} Ürün",
+      "view_collection": "Koleksiyonu İncele",
+      "from_price": "{{price}} TL'den başlayan fiyatlarla",
+      "discount_up_to": "{{percentage}}% İndirim"
+    },
+    "countdown": {
+      "title": "Kampanya Bitiş Tarihi:",
+      "days": "Gün",
+      "hours": "Saat",
+      "minutes": "Dakika",
+      "seconds": "Saniye",
+      "ended": "Kampanya sona erdi!"
+    },
+    "empty_state": {
+      "title": "Şu anda aktif kampanya bulunmuyor",
+      "description": "Yeni kampanyalardan haberdar olmak için e-posta listemize katılın",
+      "button_text": "Anasayfaya Dön"
+    },
+    "social": {
+      "share_title": "Bu kampanyayı paylaş",
+      "facebook": "Facebook'ta Paylaş",
+      "twitter": "Twitter'da Paylaş",
+      "whatsapp": "WhatsApp'ta Paylaş",
+      "email": "E-posta ile Gönder"
+    },
+    "terms": {
+      "title": "Kampanya Koşulları",
+      "valid_products": "Kampanya sadece belirtilen ürünlerde geçerlidir",
+      "valid_dates": "Kampanya {{start_date}} - {{end_date}} tarihleri arasında geçerlidir",
+      "no_combination": "Diğer kampanyalarla birleştirilemez",
+      "limited_stock": "Stoklar tükenene kadar geçerlidir",
+      "terms_apply": "Koşullar geçerlidir"
+    },
+    "newsletter": {
+      "title": "Kampanyalardan İlk Siz Haberdar Olun",
+      "description": "E-posta listemize katılın, özel kampanya ve indirimlerden haberdar olun",
+      "email_placeholder": "E-posta adresiniz",
+      "subscribe_button": "Abone Ol",
+      "success": "Başarıyla abone oldunuz!",
+      "error": "Bir hata oluştu. Lütfen tekrar deneyin."
+    }
+  }
+}
